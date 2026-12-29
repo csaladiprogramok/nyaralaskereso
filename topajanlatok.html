@@ -1,288 +1,344 @@
 <!DOCTYPE html>
 <html lang="hu">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kedvezményes ajánlat</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kedvezményes ajánlat</title>
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
 
-body{
-  font-family:Arial,Helvetica,sans-serif;
-  color:#17324d;
-  min-height:100vh;
-  background:radial-gradient(circle at top left,#fff4cf 0%,transparent 34%),linear-gradient(135deg,#f3d7a4,#fffaf0)
-}
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #17324d;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #fff4cf 0%, transparent 34%), linear-gradient(135deg, #f3d7a4, #fffaf0)
+    }
 
-.page{width:min(1050px,100%);margin:auto;padding:22px 16px 55px}
+    .page {
+      width: min(1050px, 100%);
+      margin: auto;
+      padding: 22px 16px 55px
+    }
 
-.header{
-  width:min(900px,100%);
-  margin:0 auto 18px;
-  background:rgba(255,255,255,.78);
-  border:1px solid rgba(255,255,255,.95);
-  border-radius:20px;
-  padding:18px;
-  box-shadow:0 12px 28px rgba(75,60,25,.12)
-}
+    .header {
+      width: min(900px, 100%);
+      margin: 0 auto 18px;
+      background: rgba(255, 255, 255, .78);
+      border: 1px solid rgba(255, 255, 255, .95);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 28px rgba(75, 60, 25, .12)
+    }
 
-h1{
-  font-size:clamp(25px,5vw,38px);
-  font-weight:900;
-  letter-spacing:-1px;
-  background:linear-gradient(90deg,#087f8c,#00b8c8,#ffb703,#ff8c42,#087f8c);
-  background-size:300% auto;
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  animation:colors 5s linear infinite
-}
+    h1 {
+      font-size: clamp(25px, 5vw, 38px);
+      font-weight: 900;
+      letter-spacing: -1px;
+      background: linear-gradient(90deg, #087f8c, #00b8c8, #ffb703, #ff8c42, #087f8c);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: colors 5s linear infinite
+    }
 
-h2{
-  font-size:clamp(25px,5vw,38px);
-  font-weight:900;
-  letter-spacing:-1px;
-  background:linear-gradient(90deg,#087f8c,#00b8c8,#ffb703,#ff8c42,#087f8c);
-  background-size:300% auto;
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  animation:colors 5s linear infinite
-}
+    h2 {
+      font-size: clamp(25px, 5vw, 38px);
+      font-weight: 900;
+      letter-spacing: -1px;
+      background: linear-gradient(90deg, #087f8c, #00b8c8, #ffb703, #ff8c42, #087f8c);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: colors 5s linear infinite
+    }
 
-h3{
-  font-size:clamp(25px,5vw,38px);
-  font-weight:900;
-  letter-spacing:-1px;
-  background:linear-gradient(90deg,#087f8c,#00b8c8,#ffb703,#ff8c42,#087f8c);
-  background-size:300% auto;
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-  animation:colors 5s linear infinite
-}
+    h3 {
+      font-size: clamp(25px, 5vw, 38px);
+      font-weight: 900;
+      letter-spacing: -1px;
+      background: linear-gradient(90deg, #087f8c, #00b8c8, #ffb703, #ff8c42, #087f8c);
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: colors 5s linear infinite
+    }
 
-.intro{
-  margin-top:9px;
-  color:#60727b;
-  font-size:14px;
-  line-height:1.55
-}
+    .intro {
+      margin-top: 9px;
+      color: #60727b;
+      font-size: 14px;
+      line-height: 1.55
+    }
 
-.cards{
-  width:min(900px,100%);
-  margin:auto;
-  display:grid;
-  grid-template-columns:1fr;
-  gap:16px
-}
+    .cards {
+      width: min(900px, 100%);
+      margin: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px
+    }
 
-.offer-card{
-  overflow:hidden;
-  background:rgba(255,255,255,.97);
-  border-radius:20px;
-  box-shadow:0 14px 35px rgba(75,60,25,.14);
-  border:1px solid rgba(255,255,255,.9)
-}
+    .offer-card {
+      overflow: hidden;
+      background: rgba(255, 255, 255, .97);
+      border-radius: 20px;
+      box-shadow: 0 14px 35px rgba(75, 60, 25, .14);
+      border: 1px solid rgba(255, 255, 255, .9)
+    }
 
-.slider{
-  position:relative;
-  aspect-ratio:16/9;
-  overflow:hidden;
-  background:#e8eeee
-}
+    .slider {
+      position: relative;
+      aspect-ratio: 16/9;
+      overflow: hidden;
+      background: #e8eeee
+    }
 
-.slide{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  opacity:0;
-  transition:opacity .8s ease
-}
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity .8s ease
+    }
 
-.slide.active{opacity:1}
+    .slide.active {
+      opacity: 1
+    }
 
-/* ORSZÁGCÍMKÉK */
+    /* ORSZÁGCÍMKÉK */
 
-.country-label{
-  position:absolute;
-  top:12px;
-  left:12px;
-  z-index:5;
-  background:#e60000;
-  color:#ffffff;
-  padding:7px 12px;
-  border-radius:7px;
-  font-size:clamp(12px,3vw,15px);
-  font-weight:900;
-  letter-spacing:0.5px;
-  box-shadow:0 4px 12px rgba(0,0,0,.30);
-  border:1px solid rgba(255,255,255,.9);
-}
-.dots{
-  position:absolute;
-  left:0;
-  right:0;
-  bottom:9px;
-  display:flex;
-  justify-content:center;
-  gap:6px;
-  z-index:2
-}
+    .country-label {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 5;
+      background: #e60000;
+      color: #ffffff;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: clamp(12px, 3vw, 15px);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .30);
+      border: 1px solid rgba(255, 255, 255, .9);
+    }
 
-.dot{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:rgba(255,255,255,.55);
-  box-shadow:0 1px 4px rgba(0,0,0,.25)
-}
+    .dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 9px;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      z-index: 2
+    }
 
-.dot.active{
-  background:#fff;
-  transform:scale(1.2)
-}
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .55);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .25)
+    }
 
-.card-body{padding:15px}
+    .dot.active {
+      background: #fff;
+      transform: scale(1.2)
+    }
 
-.hotel-name{
-  font-size:20px;
-  font-weight:900;
-  color:#087f8c;
-  margin-bottom:7px
-}
+    .card-body {
+      padding: 15px
+    }
 
-.offer-copy{
-  font-size:13px;
-  line-height:1.5;
-  color:#60727b;
-  margin-bottom:14px
-}
+    .hotel-name {
+      font-size: 20px;
+      font-weight: 900;
+      color: #087f8c;
+      margin-bottom: 7px
+    }
 
-.actions{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:8px
-}
+    .offer-copy {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #60727b;
+      margin-bottom: 14px
+    }
 
-.action{
-  min-height:43px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:10px 11px;
-  border-radius:11px;
-  text-decoration:none;
-  font-size:12px;
-  font-weight:900;
-  transition:.2s
-}
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px
+    }
 
-.hotel-btn{
-  background:linear-gradient(135deg,#00b4c4,#087f8c);
-  color:#fff;
-  box-shadow:0 7px 16px rgba(8,127,140,.22)
-}
+    .action {
+      min-height: 43px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 11px;
+      border-radius: 11px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 900;
+      transition: .2s
+    }
 
-.sights-btn{
-  background:#fff4d6;
-  color:#9a6400;
-  border:1px solid rgba(255,183,3,.35)
-}
+    .hotel-btn {
+      background: linear-gradient(135deg, #00b4c4, #087f8c);
+      color: #fff;
+      box-shadow: 0 7px 16px rgba(8, 127, 140, .22)
+    }
 
-.action:hover{transform:translateY(-2px)}
+    .sights-btn {
+      background: #fff4d6;
+      color: #9a6400;
+      border: 1px solid rgba(255, 183, 3, .35)
+    }
 
-.back{
-  display:inline-flex;
-  margin:0 0 15px;
-  text-decoration:none;
-  color:#087f8c;
-  font-size:13px;
-  font-weight:900
-}
+    .action:hover {
+      transform: translateY(-2px)
+    }
 
-@keyframes colors{
-  from{background-position:0 center}
-  to{background-position:300% center}
-}
+    .back {
+      display: inline-flex;
+      margin: 0 0 15px;
+      text-decoration: none;
+      color: #087f8c;
+      font-size: 13px;
+      font-weight: 900
+    }
 
-@media(max-width:620px){
-  .page{padding:12px 9px 35px}
-  .header{border-radius:17px;padding:14px}
-  .cards{grid-template-columns:1fr;gap:12px}
-  .offer-card{border-radius:17px}
-  .card-body{padding:13px}
-  .hotel-name{font-size:19px}
-  .actions{grid-template-columns:1fr 1fr}
-  .action{font-size:11px;padding:9px 7px}
-}
+    @keyframes colors {
+      from {
+        background-position: 0 center
+      }
 
-@media(max-width:350px){
-  .actions{grid-template-columns:1fr}
-}
-</style>
+      to {
+        background-position: 300% center
+      }
+    }
+
+    @media(max-width:620px) {
+      .page {
+        padding: 12px 9px 35px
+      }
+
+      .header {
+        border-radius: 17px;
+        padding: 14px
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+        gap: 12px
+      }
+
+      .offer-card {
+        border-radius: 17px
+      }
+
+      .card-body {
+        padding: 13px
+      }
+
+      .hotel-name {
+        font-size: 19px
+      }
+
+      .actions {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .action {
+        font-size: 11px;
+        padding: 9px 7px
+      }
+    }
+
+    @media(max-width:350px) {
+      .actions {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<main class="page">
+  <main class="page">
 
-  <section class="header">
+    <section class="header">
 
-    <a class="back" href="index.html">
-      ← Vissza a nyaraláskeresőhöz
-    </a>
+      <a class="back" href="index.html">
+        ← Vissza a nyaraláskeresőhöz
+      </a>
 
-    <h2>TOP DESZTINÁCIÓK, <br> TOP SZÁLLÁSAI</h2>
+      <h2>TOP DESZTINÁCIÓK, <br> TOP SZÁLLÁSAI</h2>
 
-    <p class="intro" style="text-align: justify;">
-      Válogass a kiemelt szállásajánlatok közül.
-    </p>
-
-  </section>
-
-
-  <section class="cards">
-<section class="cards">
-
-  <article class="offer-card" data-foglalhato-idopontok="false">
-    <div class="slider">
-
-      <span class="country-label">SPANYOLORSZÁG</span>
-
-      <img class="slide active" src="SP+11.webp" alt="Szállás 1 – kép 1">
-      <img class="slide" src="SP+12.webp" alt="Szállás 1 – kép 2">
-      <img class="slide" src="SP+13.webp" alt="Szállás 1 – kép 3">
-
-      <div class="dots">
-        <span class="dot active"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-      </div>
-    </div>
-
-    <div class="card-body">
-      <h2 class="hotel-name">Hotel Pimar & Spa</h2>
-      <h4>ATLASZ TRAVEL</h4><br>
-
-      <p class="offer-copy" style="text-align: justify;">Népszerű, 3 csillagos tengerparti szálloda található a spanyolországi Costa Brava partján, Blanes üdülőhelyén. Közvetlenül a leghosszabb homokos partszakasz, az S'Abanell sétányán áll, és mindössze 5 perc sétára van a városközponttól. A szálloda és környéke kiváló feltételeket kínál családoknak és pároknak egyaránt, ideális gyalogos kirándulásokhoz. Félpanziós és teljes ellátás is választható, a fő étkezések gazdag nemzetközi büfé formájában (svédasztalos) kerülnek felszolgálásra a fő hotelétteremben.
+      <p class="intro" style="text-align: justify;">
+        Válogass a kiemelt szállásajánlatok közül.
       </p>
 
-      <div class="actions">
-        <a class="action hotel-btn" href="https://www.atlasztravel.hu/utazas-megtekintes/hotel-pimar-spa/86484a?df=2027-07-19&dt=2027-08-22&uf=7&ut=15&ac=3&cc=1&ti=1&bi=4&ci%5B0%5D=214&rooms%5B0%5D=18%2C18%2C18%2C16&ca1=16&ai%5B0%5D=18">SZÁLLÁS MEGTEKINTÉSE</a>
+    </section>
 
-        <a class="action sights-btn" href="spanyol_latnivalok2.html">LÁTNIVALÓK</a>
-      </div>
 
-      <!--
+    <section class="cards">
+      <section class="cards">
+
+        <article class="offer-card" data-foglalhato-idopontok="false">
+          <div class="slider">
+
+            <span class="country-label">SPANYOLORSZÁG</span>
+
+            <img class="slide active" src="SP+11.webp" alt="Szállás 1 – kép 1">
+            <img class="slide" src="SP+12.webp" alt="Szállás 1 – kép 2">
+            <img class="slide" src="SP+13.webp" alt="Szállás 1 – kép 3">
+
+            <div class="dots">
+              <span class="dot active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="hotel-name">Hotel Pimar & Spa</h2>
+            <h4>ATLASZ TRAVEL</h4><br>
+
+            <p class="offer-copy" style="text-align: justify;">Népszerű, 3 csillagos tengerparti szálloda található a
+              spanyolországi Costa Brava partján, Blanes üdülőhelyén. Közvetlenül a leghosszabb homokos partszakasz, az
+              S'Abanell sétányán áll, és mindössze 5 perc sétára van a városközponttól. A szálloda és környéke kiváló
+              feltételeket kínál családoknak és pároknak egyaránt, ideális gyalogos kirándulásokhoz. Félpanziós és
+              teljes ellátás is választható, a fő étkezések gazdag nemzetközi büfé formájában (svédasztalos) kerülnek
+              felszolgálásra a fő hotelétteremben.
+            </p>
+
+            <div class="actions">
+              <a class="action hotel-btn"
+                href="https://www.atlasztravel.hu/utazas-megtekintes/hotel-pimar-spa/86484a?df=2027-07-19&dt=2027-08-22&uf=7&ut=15&ac=3&cc=1&ti=1&bi=4&ci%5B0%5D=214&rooms%5B0%5D=18%2C18%2C18%2C16&ca1=16&ai%5B0%5D=18">SZÁLLÁS
+                MEGTEKINTÉSE</a>
+
+              <a class="action sights-btn" href="spanyol_latnivalok2.html">LÁTNIVALÓK</a>
+            </div>
+
+            <!--
       <button type="button" class="action dates-btn" aria-haspopup="dialog">FOGLALHATÓ IDŐPONTOK</button>
       -->
 
-<script type="application/json" class="card-dates-data">
+            <script type="application/json" class="card-dates-data">
 {
   "subtitle": "Félpanziós ellátással / 7 éjszakával / 8 nappal.",
   "dates": [
@@ -376,136 +432,174 @@ h3{
 }
 </script>
 
-    </div>
-  </article>
+          </div>
+        </article>
 
-    <!-- 2. SZÁLLÁS – SPANYOLORSZÁG -->
+        <!-- 2. SZÁLLÁS – SPANYOLORSZÁG -->
 
-    <article class="offer-card">
+        <article class="offer-card">
 
-      <div class="slider">
+          <div class="slider">
 
-        <span class="country-label">SPANYOLORSZÁG</span>
+            <span class="country-label">SPANYOLORSZÁG</span>
 
-        <img class="slide active" src="PS01.webp" alt="Szállás 1 – kép 1">
-        <img class="slide" src="SP01_2.webp" alt="Szállás 1 – kép 2">
-        <img class="slide" src="SP01_3.webp" alt="Szállás 1 – kép 3">
+            <img class="slide active" src="PS01.webp" alt="Szállás 1 – kép 1">
+            <img class="slide" src="SP01_2.webp" alt="Szállás 1 – kép 2">
+            <img class="slide" src="SP01_3.webp" alt="Szállás 1 – kép 3">
 
-        <div class="dots">
-          <span class="dot active"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-        </div>
+            <div class="dots">
+              <span class="dot active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
 
-      </div>
+          </div>
 
-      <div class="card-body">
+          <div class="card-body">
 
-        <h2 class="hotel-name">Aqua Hotel Aquamarina &amp; SPA</h2>
+            <h2 class="hotel-name">Aqua Hotel Aquamarina &amp; SPA</h2>
 
-        <h4>ATLASZ TRAVEL</h4><br>
+            <h4>ATLASZ TRAVEL</h4><br>
 
-        <p class="offer-copy" style="text-align: justify;">
-          Pihenjen egy egyedien megtervezett szállodában, amely Santa Susanna turisztikai szívében található! Élvezze a frissítő koktélt a teraszon, szórakozzon az esti élő show-kon, és kóstolja meg a kiváló pizzát az egyik étteremben. Ha egy kis mozgásra vágyik, sétáljon végig a festői sétányon, tele bájos kávézókkal és üzletekkel, vagy próbálja ki magát a vízi sportokban a közeli strandon. A gyerekek biztosan nem fognak unatkozni a miniklubok és animációk révén, a játékterem pedig az egész család számára szórakozást nyújt. Tökéletes nyaralás a közelben vár Önre!
-        </p>
+            <p class="offer-copy" style="text-align: justify;">
+              Pihenjen egy egyedien megtervezett szállodában, amely Santa Susanna turisztikai szívében található!
+              Élvezze a frissítő koktélt a teraszon, szórakozzon az esti élő show-kon, és kóstolja meg a kiváló pizzát
+              az egyik étteremben. Ha egy kis mozgásra vágyik, sétáljon végig a festői sétányon, tele bájos kávézókkal
+              és üzletekkel, vagy próbálja ki magát a vízi sportokban a közeli strandon. A gyerekek biztosan nem fognak
+              unatkozni a miniklubok és animációk révén, a játékterem pedig az egész család számára szórakozást nyújt.
+              Tökéletes nyaralás a közelben vár Önre!
+            </p>
 
-        <div class="actions">
+            <div class="actions">
 
-          <a class="action hotel-btn" href="https://www.atlasztravel.hu/utazas-megtekintes/aqua-hotel-aquamarina-spa/70860a?df=2027-07-19&dt=2027-08-22&uf=7&ut=16&ac=3&cc=1&ti=1&bi=4&di%5B0%5D=639&rooms%5B0%5D=18%2C18%2C18%2C16&ca1=16&ai%5B0%5D=18">
-            SZÁLLÁS MEGTEKINTÉSE
-          </a>
+              <a class="action hotel-btn"
+                href="https://www.atlasztravel.hu/utazas-megtekintes/aqua-hotel-aquamarina-spa/70860a?df=2027-07-19&dt=2027-08-22&uf=7&ut=16&ac=3&cc=1&ti=1&bi=4&di%5B0%5D=639&rooms%5B0%5D=18%2C18%2C18%2C16&ca1=16&ai%5B0%5D=18">
+                SZÁLLÁS MEGTEKINTÉSE
+              </a>
 
-          <a class="action sights-btn" href="spanyol_latnivalok2.html">
-            LÁTNIVALÓK
-          </a>
+              <a class="action sights-btn" href="spanyol_latnivalok2.html">
+                LÁTNIVALÓK
+              </a>
 
-        </div>
+            </div>
 
-      </div>
+          </div>
 
-    </article>
-
-
-    <!-- 3. SZÁLLÁS – MÁLTA -->
-
-    <article class="offer-card">
-
-      <div class="slider">
-
-        <span class="country-label">MÁLTA</span>
-
-        <img class="slide active" src="solana1.webp" alt="Szállás 1 – kép 1">
-        <img class="slide" src="solana2.webp" alt="Szállás 1 – kép 2">
-        <img class="slide" src="solana3.webp" alt="Szállás 1 – kép 3">
-
-        <div class="dots">
-          <span class="dot active"></span>
-          <span class="dot"></span>
-          <span class="dot"></span>
-        </div>
-
-      </div>
-
-      <div class="card-body">
-
-        <h2 class="hotel-name">Solana</h2>
-
-        <h4>ATLASZ TRAVEL</h4><br>
-
-        <p class="offer-copy" style="text-align: justify;">
-          A stílusos és elegáns belső terek, valamint a hotel bensőséges hangulata miatt kiváló választás pároknak, családi nyaraláshoz vagy üzleti találkozókhoz egyaránt. A legfontosabb helyszín a tetőteraszos medence, ahol nemcsak pihenni lehet, hanem gyönyörködni a városra, valamint a Gozo és Comino szigetekre nyíló csodás kilátásban. Fedett medence is rendelkezésre áll, a kikapcsolódásra vágyóknak pedig a spa-t ajánljuk. A hotelben tágas és kényelmes szobák találhatók, helyben pedig három étterem és két bár várja a vendégeket. Csak néhány lépésre van a festői Mellieha városközpontja, ahonnan kompok indulnak Gozóra.
-        </p>
-
-        <div class="actions">
-
-          <a class="action hotel-btn" href="https://www.atlasztravel.hu/utazas-megtekintes/solana/71048a?df=2027-07-19&amp;dt=2027-08-22&amp;uf=7&amp;ut=16&amp;ac=3&amp;cc=1&amp;ti=1&amp;bi=4&amp;ci%5B0%5D=133&amp;rooms%5B0%5D=18%2C18%2C18%2C16&amp;ca1=16&amp;ai%5B0%5D=18">
-            SZÁLLÁS MEGTEKINTÉSE
-          </a>
-
-          <a class="action sights-btn" href="malta_latnivalok2.html">
-            LÁTNIVALÓK
-          </a>
-
-        </div>
-
-      </div>
-
-    </article>
+        </article>
 
 
-  </section>
+        <!-- 3. SZÁLLÁS – MÁLTA -->
 
-</main>
+        <article class="offer-card">
+
+          <div class="slider">
+
+            <span class="country-label">MÁLTA</span>
+
+            <img class="slide active" src="solana1.webp" alt="Szállás 1 – kép 1">
+            <img class="slide" src="solana2.webp" alt="Szállás 1 – kép 2">
+            <img class="slide" src="solana3.webp" alt="Szállás 1 – kép 3">
+
+            <div class="dots">
+              <span class="dot active"></span>
+              <span class="dot"></span>
+              <span class="dot"></span>
+            </div>
+
+          </div>
+
+          <div class="card-body">
+
+            <h2 class="hotel-name">Solana</h2>
+
+            <h4>ATLASZ TRAVEL</h4><br>
+
+            <p class="offer-copy" style="text-align: justify;">
+              A stílusos és elegáns belső terek, valamint a hotel bensőséges hangulata miatt kiváló választás pároknak,
+              családi nyaraláshoz vagy üzleti találkozókhoz egyaránt. A legfontosabb helyszín a tetőteraszos medence,
+              ahol nemcsak pihenni lehet, hanem gyönyörködni a városra, valamint a Gozo és Comino szigetekre nyíló
+              csodás kilátásban. Fedett medence is rendelkezésre áll, a kikapcsolódásra vágyóknak pedig a spa-t
+              ajánljuk. A hotelben tágas és kényelmes szobák találhatók, helyben pedig három étterem és két bár várja a
+              vendégeket. Csak néhány lépésre van a festői Mellieha városközpontja, ahonnan kompok indulnak Gozóra.
+            </p>
+
+            <div class="actions">
+
+              <a class="action hotel-btn"
+                href="https://www.atlasztravel.hu/utazas-megtekintes/solana/71048a?df=2027-07-19&amp;dt=2027-08-22&amp;uf=7&amp;ut=16&amp;ac=3&amp;cc=1&amp;ti=1&amp;bi=4&amp;ci%5B0%5D=133&amp;rooms%5B0%5D=18%2C18%2C18%2C16&amp;ca1=16&amp;ai%5B0%5D=18">
+                SZÁLLÁS MEGTEKINTÉSE
+              </a>
+
+              <a class="action sights-btn" href="malta_latnivalok2.html">
+                LÁTNIVALÓK
+              </a>
+
+            </div>
+
+          </div>
+
+        </article>
+
+        <article class="offer-card">
+          <div class="slider">
+            <span class="country-label">MÁLTA</span>
+            <img class="slide active" src="LM+11.webp" alt="Szállás 1 – kép 1">
+            <img class="slide" src="LM+12.webp" alt="Szállás 1 – kép 2">
+            <img class="slide" src="LM13.webp" alt="Szállás 1 – kép 3">
+            <div class="dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+          </div>
+          <div class="card-body">
+            <h2 class="hotel-name">Luna Holiday Complex</h2>
+            <h4>ATLASZ TRAVEL</h4><br>
+            <p class="offer-copy" style="text-align: justify;">Ajánlat a máltai nyaralásodhoz! Lélegzetelállító
+              kilátással a türkizkék Földközi-tengerre és a festői Mellieha városkára, napsütéses napokra hív. A hotel a
+              Mellieha-öböl partján fekszik, az egyik legjobb és legnépszerűbb homokos strandon a szigeten. Vendégei
+              kényelmes szobák közül választhatnak több típusban, 3 medence áll rendelkezésre, köztük egy a tetőn,
+              valamint 3 étterem és egy bár.</p>
+            <div class="actions">
+              <a class="action hotel-btn"
+                href="https://www.atlasztravel.hu/utazas-megtekintes/luna-holiday-complex/72189a?df=2027-07-19&dt=2027-08-22&uf=7&ut=16&ac=3&cc=1&ti=1&bi=4&pt=15000000&ci%5B0%5D=133&rooms%5B0%5D=18%2C18%2C18%2C16&ca1=16&ai%5B0%5D=18">SZÁLLÁS
+                MEGTEKINTÉSE</a>
+              <a class="action sights-btn" href="malta_latnivalok2.html">LÁTNIVALÓK</a>
+            </div>
+          </div>
+        </article>
 
 
-<script>
-document.querySelectorAll('.slider').forEach((slider, sliderIndex) => {
+      </section>
 
-  const slides = [...slider.querySelectorAll('.slide')];
-  const dots = [...slider.querySelectorAll('.dot')];
+  </main>
 
-  let current = 0;
 
-  // Kis eltérés, hogy több kártya ne pontosan egyszerre váltson.
+  <script>
+    document.querySelectorAll('.slider').forEach((slider, sliderIndex) => {
 
-  setTimeout(() => {
+      const slides = [...slider.querySelectorAll('.slide')];
+      const dots = [...slider.querySelectorAll('.dot')];
 
-    setInterval(() => {
+      let current = 0;
 
-      slides[current].classList.remove('active');
-      dots[current]?.classList.remove('active');
+      // Kis eltérés, hogy több kártya ne pontosan egyszerre váltson.
 
-      current = (current + 1) % slides.length;
+      setTimeout(() => {
 
-      slides[current].classList.add('active');
-      dots[current]?.classList.add('active');
+        setInterval(() => {
 
-    }, 5000);
+          slides[current].classList.remove('active');
+          dots[current]?.classList.remove('active');
 
-  }, sliderIndex * 450);
+          current = (current + 1) % slides.length;
 
-});
-</script>
+          slides[current].classList.add('active');
+          dots[current]?.classList.add('active');
+
+        }, 5000);
+
+      }, sliderIndex * 450);
+
+    });
+  </script>
 
 </body>
+
 </html>
